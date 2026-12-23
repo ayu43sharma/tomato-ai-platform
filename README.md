@@ -3,6 +3,8 @@
 One OpenAI-compatible gateway for every team: routing and fallback, budgets, semantic cache,
 guardrails, a prompt registry with evals, tracing, and a refund agent that runs on it. Written in Go.
 
+**Live:** https://tomato-ai-platform-jyvd.onrender.com (dashboard is read only; changes need the admin token).
+
 ## Architecture
 
 ```
@@ -111,6 +113,7 @@ No errors. These measure the gateway, not real providers, and not the free hosti
 ## Limits
 
 - Prices in `config/catalog.json` were copied from provider pages on 23 Dec 2026; quality scores are
-  hand-set starting values.
+  hand-set starting values. `gemini-3.8-flash` is ranked below `gpt-oss-120b` for now: on the free tier
+  it answered 503 "high demand" or timed out during the live checks on 23 Dec.
 - Blocked topics use word lists and embeddings, with a model deciding borderline cases.
 - The agent sees placeholders instead of phone numbers, including from earlier turns.
