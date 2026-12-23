@@ -1,0 +1,34 @@
+{
+  "usd_inr": 92.75,
+  "_comment": "Prices are USD per 1M tokens, copied from provider price pages on 2026-12-23. quality (0-100) and ttft_ms are starting priors: ttft_ms is replaced by live measurements, quality is edited by hand after an eval run.",
+  "providers": [
+    {
+      "name": "groq", "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY",
+      "drop_params": ["logprobs", "top_logprobs", "logit_bias", "store", "metadata", "service_tier"],
+      "models": [
+        {"id": "openai/gpt-oss-20b", "in": 0.17, "out": 0.36, "quality": 70, "ttft_ms": 250, "tools": true, "headroom": 600, "defaults": {"reasoning_effort": "low", "include_reasoning": false}},
+        {"id": "openai/gpt-oss-120b", "in": 0.33, "out": 0.71, "quality": 84, "ttft_ms": 350, "tools": true, "headroom": 600, "defaults": {"reasoning_effort": "low", "include_reasoning": false}},
+        {"id": "qwen/qwen3.8-27b", "in": 0.80, "out": 4.00, "quality": 78, "ttft_ms": 400, "tools": true, "headroom": 600}
+      ]
+    },
+    {
+      "name": "gemini", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY",
+      "drop_params": ["logprobs", "top_logprobs", "logit_bias", "seed", "user", "store", "metadata", "service_tier", "frequency_penalty", "presence_penalty", "parallel_tool_calls"],
+      "thought_signatures": true,
+      "models": [
+        {"id": "gemini-3.1-flash-lite", "in": 0.25, "out": 1.50, "quality": 74, "ttft_ms": 500, "tools": true, "vision": true, "headroom": 400, "defaults": {"reasoning_effort": "minimal"}},
+        {"id": "gemini-3.5-flash-lite", "in": 0.30, "out": 2.50, "quality": 80, "ttft_ms": 550, "tools": true, "vision": true, "headroom": 400, "defaults": {"reasoning_effort": "low"}},
+        {"id": "gemini-3.8-flash", "in": 0.75, "out": 3.75, "quality": 90, "ttft_ms": 900, "tools": true, "vision": true, "headroom": 600, "defaults": {"reasoning_effort": "low"}}
+      ]
+    },
+    {
+      "name": "mistral", "base_url": "https://api.mistral.ai/v1", "key_env": "MISTRAL_API_KEY",
+      "drop_params": ["logprobs", "top_logprobs", "logit_bias", "user", "store", "metadata", "service_tier", "reasoning_effort", "stream_options"],
+      "rename_params": {"seed": "random_seed", "max_completion_tokens": "max_tokens"},
+      "models": [
+        {"id": "mistral-small-latest", "in": 0.15, "out": 0.60, "quality": 76, "ttft_ms": 450, "tools": true, "vision": true},
+        {"id": "ministral-8b-latest", "in": 0.15, "out": 0.15, "quality": 62, "ttft_ms": 350, "tools": true, "vision": true}
+      ]
+    }
+  ]
+}

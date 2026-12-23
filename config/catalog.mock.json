@@ -1,0 +1,11 @@
+{
+  "usd_inr": 92.75,
+  "_comment": "Simulated providers for local development, automated tests and load tests. Never used unless CATALOG points here.",
+  "providers": [
+    {"name": "mock-alpha", "base_url": "${MOCK_URL}/alpha/v1", "key_env": "MOCK_KEY", "models": [
+      {"id": "alpha-mini", "in": 0.10, "out": 0.40, "quality": 60, "ttft_ms": 120, "tools": true},
+      {"id": "alpha-large", "in": 1.00, "out": 4.00, "quality": 92, "ttft_ms": 400, "tools": true}]},
+    {"name": "mock-beta", "base_url": "${MOCK_URL}/beta/v1", "key_env": "MOCK_KEY", "models": [
+      {"id": "beta-flash", "in": 0.20, "out": 0.80, "quality": 72, "ttft_ms": 60, "tools": true, "vision": true}]}
+  ]
+}

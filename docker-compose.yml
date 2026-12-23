@@ -1,0 +1,49 @@
+# Every service on its own, as in the architecture diagram.
+#   docker compose up --build                      (real providers, keys from .env)
+#   CATALOG=config/catalog.mock.json docker compose --profile mock up --build
+x-app: &app
+  build: .
+  image: tomato-ai-platform
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_started}
+  environment: &env
+    DATABASE_URL: postgres://tomato:tomato@postgres:5432/tomato
+    REDIS_URL: redis://redis:6379/0
+    INTERNAL_SECRET: ${INTERNAL_SECRET:-local-dev-only}
+    ADMIN_TOKEN: ${ADMIN_TOKEN:-local-admin}
+    ENABLE_TEST_HOOKS: ${ENABLE_TEST_HOOKS:-true}
+    PUBLIC_DASHBOARD: ${PUBLIC_DASHBOARD:-true}
+    CATALOG: ${CATALOG:-config/catalog.json}
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+    MOCK_URL: http://mock:8080
+    MOCK_KEY: mock
+    GATEWAY_URL: http://gateway:8080
+
+services:
+  gateway:
+    <<: *app
+    command: [gateway]
+    ports: ["8080:8080"]
+  control:
+    <<: *app
+    command: [control]
+    ports: ["8081:8080"]
+  worker:
+    <<: *app
+    command: [worker]
+  mock:
+    <<: *app
+    command: [mock]
+    profiles: [mock]
+    depends_on: {}
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: tomato, POSTGRES_PASSWORD: tomato, POSTGRES_DB: tomato}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: {test: [CMD-SHELL, pg_isready -U tomato], interval: 3s, retries: 20}
+  redis:
+    image: redis:7-alpine
+volumes: {pg: {}}

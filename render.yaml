@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tomato-ai-platform
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - {key: DATABASE_URL, sync: false}
+      - {key: GROQ_API_KEY, sync: false}
+      - {key: GEMINI_API_KEY, sync: false}
+      - {key: MISTRAL_API_KEY, sync: false}
+      - {key: INTERNAL_SECRET, generateValue: true}
+      - {key: ADMIN_TOKEN, generateValue: true}
+      - {key: ENABLE_TEST_HOOKS, value: "true"}
+      - {key: PUBLIC_DASHBOARD, value: "true"}
+      - {key: DB_MAX_CONNS, value: "8"}
